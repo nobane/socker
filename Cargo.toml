@@ -1,0 +1,38 @@
+[package]
+resolver = "2"
+name = "socker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+lockshed = { path = "../lockshed", version = "0.1.0" }
+kerf = { path = "../kerf", version = "0.1.1" }
+
+anyhow = "1.0.86"
+async-trait = "0.1.81"
+bincode = "1.3.3"
+bytes = { version = "1.6.1", features = ["serde"] }
+chrono = { version = "0.4.38", features = ["serde"] }
+clap = { version = "4.5.18", features = ["derive", "string"] }
+env_logger = "0.10.1"
+futures = { version = "0.3.30", features = ["async-await", "compat"] }
+lazy_static = "1.5.0"
+tempfile = "3.19"
+quote = "1.0.33"
+regex = "1.10.5"
+serde = { version = "1.0.133", features = ["derive"] }
+serde_json = "1.0.128"
+strum = { version = "0.26", features = ["derive", "strum_macros"] }
+syn = { version = "2.0.40", features = ["full"] }
+thiserror = "1.0.63"
+paste = "1.0.15"
+tracing = { version = "0.1.40", features = ["attributes", "valuable"] }
+tokio = { version = "1.43.0", features = ["full"] }
+tokio-util = { version = "0.7.11", features = ["full"] }
+uuid = { version = "1.6.1", features = ["v4"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+async-io = "1.4.1"
+futures = { version = "0.3.30", features = ["async-await", "compat"] }
+uds_windows = "1.0.1"
+
